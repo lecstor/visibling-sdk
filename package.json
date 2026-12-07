@@ -1,0 +1,86 @@
+{
+  "name": "@visibling/sdk",
+  "version": "0.3.1",
+  "description": "Zero-dependency SDK for Visibling product analytics, error tracking, agent/MCP telemetry, and source map uploads",
+  "homepage": "https://visibling.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lecstor/visibling-sdk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lecstor/visibling-sdk/issues",
+    "email": "support@visibling.com"
+  },
+  "keywords": [
+    "visibling",
+    "analytics",
+    "error-tracking",
+    "telemetry",
+    "cloudflare-workers",
+    "mcp",
+    "sourcemaps"
+  ],
+  "private": false,
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./browser": {
+      "types": "./dist/browser.d.ts",
+      "default": "./dist/browser.js"
+    },
+    "./cloudflare": {
+      "types": "./dist/cloudflare.d.ts",
+      "default": "./dist/cloudflare.js"
+    },
+    "./tail": {
+      "types": "./dist/tail.d.ts",
+      "default": "./dist/tail.js"
+    },
+    "./server": {
+      "types": "./dist/server.d.ts",
+      "default": "./dist/server.js"
+    },
+    "./agent": {
+      "types": "./dist/agent.d.ts",
+      "default": "./dist/agent.js"
+    },
+    "./sourcemaps": {
+      "types": "./dist/sourcemaps.d.ts",
+      "default": "./dist/sourcemaps.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "visibling-sourcemaps": "./dist/cli-sourcemaps.js"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.7.3"
+  }
+}

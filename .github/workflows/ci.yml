@@ -1,0 +1,24 @@
+name: CI
+
+# Typecheck and build every push and pull request. The unit tests run in the
+# private monorepo before each sync (see SOURCE.md); this repo checks that the
+# published source builds on its own.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
